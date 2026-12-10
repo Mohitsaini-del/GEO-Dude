@@ -1,0 +1,22 @@
+# Dependencies & Build Artifacts
+node_modules/
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+
+# Local Environment
+.env
+.env*.local
+
+# OS & Logs
+.DS_Store
+Thumbs.db
+*.log

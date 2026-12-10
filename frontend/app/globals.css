@@ -1,0 +1,177 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --hw-bg: #F5F3EB;
+  --hw-bg-secondary: #E9E6DC;
+  --hw-surface: #FFFFFF;
+  --hw-ink: #171717;
+  --hw-muted: #525252;
+  --hw-blue: #3155F5;
+  --hw-yellow: #F5E642;
+  --hw-orange: #FF8B36;
+  --hw-mint: #9BE8B2;
+  --hw-coral: #F05D52;
+  --hw-lavender: #C5B8FF;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+html,
+body {
+  height: 100%;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  background-color: var(--hw-bg);
+  color: var(--hw-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Editorial topographic dot/grid pattern */
+.bg-geo-grid {
+  background-color: #F5F3EB;
+  background-image:
+    linear-gradient(to right, rgba(23, 23, 23, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(23, 23, 23, 0.05) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.bg-contour-lines {
+  background-image: radial-gradient(circle at 20% 20%, rgba(49, 85, 245, 0.06) 0%, transparent 50%),
+    repeating-radial-gradient(
+      circle at 88% 12%,
+      transparent 0,
+      transparent 14px,
+      rgba(23, 23, 23, 0.045) 14px,
+      rgba(23, 23, 23, 0.045) 15px
+    );
+}
+
+/* Neo-brutalist interactive button & card helpers */
+@layer components {
+  .neo-card {
+    @apply bg-white border-2 border-[#171717] rounded-[10px] shadow-[4px_4px_0px_#171717];
+  }
+
+  .neo-panel {
+    @apply bg-[#F5F3EB] border-2 border-[#171717] rounded-[14px] shadow-[6px_6px_0px_#171717];
+  }
+
+  .neo-btn {
+    @apply border-2 border-[#171717] rounded-[8px] shadow-[3px_3px_0px_#171717] font-display font-bold transition-transform duration-150;
+  }
+
+  .neo-btn:hover:not(:disabled) {
+    transform: translate(1px, 1px);
+    box-shadow: 2px 2px 0px #171717;
+  }
+
+  .neo-btn:active:not(:disabled) {
+    transform: translate(3px, 3px);
+    box-shadow: 0px 0px 0px #171717;
+  }
+
+  .neo-card-interactive {
+    @apply bg-white border-2 border-[#171717] rounded-[10px] shadow-[4px_4px_0px_#171717] transition-all duration-150;
+  }
+
+  .neo-card-interactive:hover {
+    transform: translate(1px, 1px);
+    box-shadow: 2px 2px 0px #171717;
+  }
+}
+
+/* Custom brutalist scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #E9E6DC;
+}
+::-webkit-scrollbar-thumb {
+  background: #171717;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3155F5;
+}
+
+/* Map container full stretch */
+.leaflet-container {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 100% !important;
+  font-family: var(--font-geist-sans), system-ui, sans-serif !important;
+  background-color: #E9E6DC !important;
+}
+
+/* Neo-Brutalist Leaflet Popups */
+.leaflet-popup-content-wrapper {
+  border-radius: 10px !important;
+  box-shadow: 4px 4px 0px #171717 !important;
+  border: 2px solid #171717 !important;
+  padding: 0 !important;
+  background-color: #FFFFFF !important;
+  color: #171717 !important;
+}
+.leaflet-popup-content {
+  margin: 10px 12px !important;
+  line-height: 1.4 !important;
+}
+.leaflet-popup-tip {
+  background: #171717 !important;
+  box-shadow: none !important;
+}
+.leaflet-popup-close-button {
+  color: #171717 !important;
+  font-weight: 800 !important;
+  top: 6px !important;
+  right: 6px !important;
+}
+
+/* Neo-Brutalist Leaflet Tooltip */
+.leaflet-tooltip {
+  border-radius: 6px !important;
+  box-shadow: 3px 3px 0px #171717 !important;
+  border: 2px solid #171717 !important;
+  background-color: #F5E642 !important;
+  color: #171717 !important;
+  font-family: var(--font-space-grotesk), sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  padding: 3px 8px !important;
+}
+
+/* Subtle pulse for high-risk alert markers only */
+@keyframes alertRingPulse {
+  0% {
+    stroke-width: 2;
+    stroke-opacity: 0.95;
+  }
+  70% {
+    stroke-width: 7;
+    stroke-opacity: 0.2;
+  }
+  100% {
+    stroke-width: 2;
+    stroke-opacity: 0.95;
+  }
+}
+
+.flood-high-pulse {
+  animation: alertRingPulse 2.2s ease-out infinite;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
