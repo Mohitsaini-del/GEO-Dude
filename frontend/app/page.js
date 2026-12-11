@@ -25,7 +25,7 @@ import { STATE_ABBR } from "../lib/theme";
 import { analyzeGpsOnRoute, computeBearingDeg, haversineKm } from "../lib/gps";
 
 const FloodMap = dynamic(() => import("../components/FloodMap"), { ssr: false });
-const API = process.env.NEXT_PUBLIC_API;
+const API = process.env.NEXT_PUBLIC_API || "";
 
 function getDistanceKm(lat1, lon1, lat2, lon2) {
   const R = 6371;
