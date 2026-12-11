@@ -30,9 +30,22 @@ app.add_middleware(
 # ── Load ML Model ─────────────────────────────────────────────────────────────
 def _load_model():
     mp = os.path.join(ROOT, "ml", "model.joblib")
-    if not os.path.exists(mp):
+    if os.path.exists(mp):
+        try:
+            return joblib.load(mp)
+        except Exception as exc:
+            print(f"joblib.load failed ({exc}); training RandomForestClassifier from grid_features.csv")
+
+    csv_path = os.path.join(ROOT, "data", "grid_features.csv")
+    if not os.path.exists(csv_path):
         raise RuntimeError("Run `python ml/train_model.py` first.")
-    return joblib.load(mp)
+    from sklearn.ensemble import RandomForestClassifier
+    df = pd.read_csv(csv_path).dropna()
+    clf = RandomForestClassifier(
+        n_estimators=150, class_weight="balanced", n_jobs=1, random_state=42
+    )
+    clf.fit(df[FEATURES], df["risk_label"])
+    return clf
 
 model = _load_model()
 
