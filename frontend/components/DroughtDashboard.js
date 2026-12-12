@@ -6,6 +6,15 @@ import { SectionDivider, MetricCard, CollapsibleSection } from "./ui";
 import { DroughtIllustration } from "./Illustrations";
 import RegionGrid from "./RegionGrid";
 
+function resolveDroughtSeverityKey(rawStatus) {
+  const s = (rawStatus || "NORMAL").toUpperCase();
+  if (s.includes("EXTREME") || s.includes("CRITICAL")) return "EXTREME";
+  if (s.includes("SEVERE")) return "SEVERE";
+  if (s.includes("MODERATE")) return "MODERATE";
+  if (s.includes("MILD")) return "MILD";
+  return "NORMAL";
+}
+
 export default function DroughtDashboard({
   regions,
   activeRegion,
@@ -14,9 +23,10 @@ export default function DroughtDashboard({
   droughtGrid,
 }) {
   const summary = droughtGrid?.summary;
-  const level = (summary?.overall_drought_level || "NORMAL").toUpperCase();
-  const levelHex = DROUGHT_COLORS[level] || "#29B56A";
-  const badgeClass = DROUGHT_BADGE_CLASSES[level] || "bg-[#29B56A] text-white";
+  const rawLevel = (summary?.overall_drought_level || summary?.overall_status || "NORMAL").toUpperCase();
+  const severityKey = resolveDroughtSeverityKey(rawLevel);
+  const levelHex = DROUGHT_COLORS[severityKey] || "#29B56A";
+  const badgeClass = DROUGHT_BADGE_CLASSES[severityKey] || "bg-[#29B56A] text-white";
   const deficitPct = summary?.drought_affected_pct ?? 0;
 
   return (
@@ -53,7 +63,7 @@ export default function DroughtDashboard({
               <span
                 className={`px-2.5 py-1 rounded-[6px] border-2 border-[#171717] font-display text-[10px] font-bold uppercase shrink-0 ${badgeClass}`}
               >
-                {level}
+                {rawLevel}
               </span>
             </div>
 
@@ -72,7 +82,7 @@ export default function DroughtDashboard({
                   className="font-mono text-[10px] font-bold px-2 py-0.5 rounded-[5px] border border-[#171717]"
                   style={{
                     backgroundColor: levelHex,
-                    color: level === "MILD" || level === "MODERATE" ? "#171717" : "#FFFFFF",
+                    color: severityKey === "MILD" || severityKey === "MODERATE" ? "#171717" : "#FFFFFF",
                   }}
                 >
                   {summary.avg_soil_moisture_pct}% AVG MOISTURE
@@ -161,7 +171,7 @@ export default function DroughtDashboard({
                   Agronomic Status
                 </span>
                 <p className="text-[11px] font-medium leading-snug">
-                  Regional drought rating is <b>{level}</b> with {deficitPct}% of monitored cells experiencing moisture deficit.
+                  Regional drought rating is <b>{rawLevel}</b> with {deficitPct}% of monitored cells experiencing moisture deficit.
                 </p>
               </div>
             </div>

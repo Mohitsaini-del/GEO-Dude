@@ -198,32 +198,41 @@ export default function LocationDossier({ place, onClose }) {
                     7-Day Forecast
                   </p>
                   <div className="grid grid-cols-7 gap-1 text-center">
-                    {place.weather.daily_7d.map((day, idx) => (
-                      <div
-                        key={idx}
-                        className="border-2 border-[#171717] rounded-[6px] bg-[#F5F3EB] p-1 flex flex-col items-center"
-                      >
-                        <span className="font-display text-[9px] font-bold text-[#171717] truncate w-full">
-                          {day.day_name}
-                        </span>
-                        <div className="my-0.5">
-                          <WeatherConditionGlyph condition={day.condition || ""} className="w-4 h-4" />
-                        </div>
-                        <span className="font-mono text-[10px] font-bold text-[#171717]">
-                          {Math.round(day.temp_max_c)}°
-                        </span>
-                        <span className="font-mono text-[9px] text-[#525252]">
-                          {Math.round(day.temp_min_c)}°
-                        </span>
-                        <span
-                          className={`font-mono text-[8px] font-bold mt-0.5 ${
-                            day.rain_sum_mm > 0 ? "text-[#3155F5]" : "text-[#525252]/50"
-                          }`}
+                    {place.weather.daily_7d.map((day, idx) => {
+                      const rawDay = day.day || day.day_name || `D${idx + 1}`;
+                      const shortDay =
+                        rawDay.toLowerCase() === "today" ? "TDY" : rawDay.slice(0, 3).toUpperCase();
+                      const tMax = day.temp_max ?? day.temp_max_c;
+                      const tMin = day.temp_min ?? day.temp_min_c;
+                      const rainMm = day.rain_mm ?? day.rain_sum_mm ?? 0;
+
+                      return (
+                        <div
+                          key={idx}
+                          className="border-2 border-[#171717] rounded-[6px] bg-[#F5F3EB] p-1 flex flex-col items-center"
                         >
-                          {day.rain_sum_mm > 0 ? `${day.rain_sum_mm}mm` : "—"}
-                        </span>
-                      </div>
-                    ))}
+                          <span className="font-display text-[9px] font-bold text-[#171717] truncate w-full">
+                            {shortDay}
+                          </span>
+                          <div className="my-0.5">
+                            <WeatherConditionGlyph condition={day.condition || ""} className="w-4 h-4" />
+                          </div>
+                          <span className="font-mono text-[10px] font-bold text-[#171717]">
+                            {tMax != null ? `${Math.round(tMax)}°` : "—"}
+                          </span>
+                          <span className="font-mono text-[9px] text-[#525252]">
+                            {tMin != null ? `${Math.round(tMin)}°` : "—"}
+                          </span>
+                          <span
+                            className={`font-mono text-[8px] font-bold mt-0.5 ${
+                              rainMm > 0 ? "text-[#3155F5]" : "text-[#525252]/50"
+                            }`}
+                          >
+                            {rainMm > 0 ? `${rainMm}mm` : "—"}
+                          </span>
+                        </div>
+                      );
+                    })}
                   </div>
                 </div>
               )}

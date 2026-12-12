@@ -224,6 +224,7 @@ export default function Home() {
         searchQuery
       )}&countrycodes=in&format=json&limit=5`;
       const res = await fetch(url, { headers: { "Accept-Language": "en" } });
+      if (!res.ok) throw new Error("Search service error");
       const data = await res.json();
       setSearchResults(data);
       if (data.length === 0) setErr(`No places found for "${searchQuery}"`);
@@ -644,7 +645,7 @@ export default function Home() {
       {activeTab === "flood"
         ? `${counts.high} HIGH`
         : activeTab === "drought"
-        ? droughtGrid?.summary?.overall_drought_level || "ET0"
+        ? droughtGrid?.summary?.overall_drought_level || droughtGrid?.summary?.overall_status || "ET0"
         : selectedRoute
         ? `${selectedRoute.safety_score}/100`
         : "ROUTE"}
@@ -663,7 +664,7 @@ export default function Home() {
         activeRegion={activeRegion}
         onSelectRegion={setActiveRegion}
         highAlertCount={counts.high}
-        droughtLevel={droughtGrid?.summary?.overall_drought_level || null}
+        droughtLevel={droughtGrid?.summary?.overall_drought_level || droughtGrid?.summary?.overall_status || null}
         hotspotCount={hotspots.length}
       />
 
@@ -723,7 +724,12 @@ export default function Home() {
                   r.label.toLowerCase().includes(stateName.toLowerCase()) ||
                   stateName.toLowerCase().includes(r.label.toLowerCase())
               );
-              if (mapped) setActiveRegion(mapped.id);
+              if (mapped) {
+                setActiveRegion(mapped.id);
+                if (activeTab === "route") {
+                  setActiveTab("flood");
+                }
+              }
             }}
             mode={activeTab === "drought" ? "drought" : activeTab === "route" ? "route" : "flood"}
             droughtGrid={droughtGrid}

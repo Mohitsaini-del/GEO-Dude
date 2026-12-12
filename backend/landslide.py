@@ -257,6 +257,7 @@ def analyze_single_route_geometry(coords, distance_m, duration_s, label, corrido
         if min_dist < 6.8:
             hazard_points.append({
                 **hp,
+                "description": hp.get("desc", ""),
                 "km_mark": best_km,
                 "proximity_km": round(min_dist, 1)
             })
@@ -342,7 +343,13 @@ def analyze_route(origin_query: str, dest_query: str):
         f"https://router.project-osrm.org/route/v1/driving/"
         f"{orig['lon']},{orig['lat']};{dest['lon']},{dest['lat']}?overview=full&geometries=geojson&alternatives=true"
     )
-    direct_res = requests.get(osrm_url, timeout=10).json()
+    try:
+        res = requests.get(osrm_url, timeout=10)
+        res.raise_for_status()
+        direct_res = res.json()
+    except Exception:
+        return {"error": "Road routing service temporarily unavailable. Please try again."}
+
     if direct_res.get("code") != "Ok" or not direct_res.get("routes"):
         return {"error": "No road route found between selected points."}
 
